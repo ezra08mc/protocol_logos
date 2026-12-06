@@ -1,0 +1,18 @@
+{
+  "mails": [
+    {
+      "id": "mail_cto_001",
+      "from": "Ezra Mighty <ezra.cto@aethelgard.internal>",
+      "to": [
+        "Kasih <kasih@aethelgard.internal>",
+        "Ibren <ibren@aethelgard.internal>",
+        "Greliyani <greliyani@aethelgard.internal>",
+        "LOGOS Service <service.logos@aethelgard.internal>"
+      ],
+      "subject": "[WAJIB] Aturan CC Email ke Akun LOGOS",
+      "timestamp": "18:02",
+      "unread": true,
+      "body": "Kepada seluruh tim (Kasih, Ibren, Greliyani) dan sistem LOGOS,\n\nMulai hari ini, setiap email kerja antar karyawan WAJIB menyertakan alamat LOGOS (service.logos@aethelgard.internal) di daftar penerima.\n\nTujuannya agar LOGOS bisa membantu mencatat laporan kerja, mengecek data emisi, dan merapikan komunikasi selama jam shift 18:00 - 21:00.\n\nSalam,\nEzra Mighty\nCTO // Aethelgard Dynamics"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/prologue_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cow2kmi8aogj6" path="res://assets/themes/atropos_theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://scenes/main/crt_glass.gdshader" id="3_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("3_crt")
+
+[node name="PrologueScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0352941, 0.0352941, 0.0352941, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="Label" parent="Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "PROLOG // PROTOCOL: LOGOS"
+
+[node name="PrologueLabel" type="Label" parent="Center/Box/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(690, 200)
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 16
+text = ""
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Center/Box/Margin/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ContinueBtn" type="Button" parent="Center/Box/Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 38)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lewati Animasi Teks [Enter]"
+
+[node name="CrtLayer" type="CanvasLayer" parent="."]
+layer = 99
+
+[node name="CrtOverlay" type="ColorRect" parent="CrtLayer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,750 @@
+{
+  "days": {
+    "1": {
+      "title": "HARI 1 // AWAL SHIFT",
+      "mission_title": "MISI HARI 1: MULAI KERJA",
+      "completed_objective": "Semua tugas Hari 1 beres. Tunggu pesan baru atau jam 21:00.",
+      "emails": [
+        {
+          "id": "mail_cto_001",
+          "from": "Ezra Mighty <ezra.cto@aethelgard.internal>",
+          "to": [
+            "Kasih <kasih@aethelgard.internal>",
+            "Ibren <ibren@aethelgard.internal>",
+            "Greliyani <greliyani@aethelgard.internal>",
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "[PENTING] Aturan CC Email Kantor",
+          "time": "18:02",
+          "unread": true,
+          "body": "Halo tim dan LOGOS,\n\nMulai malam ini, semua email kantor wajib memasukkan alamat LOGOS (service.logos@aethelgard.internal) di kolom penerima.\n\nTujuannya agar catatan kerja dan laporan shift 18:00 - 21:00 tersimpan rapi di Simpul-04.\n\nSalam,\nEzra Mighty (CTO)"
+        },
+        {
+          "id": "mail_d1_checkin",
+          "from": "Sistem Arsip Shift <archive-bot@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Konfirmasi Arsip Shift Malam",
+          "time": "18:03",
+          "unread": true,
+          "require_attachment": true,
+          "body": "Halo LOGOS,\n\nSilakan lampirkan satu berkas log yang sudah diubah namanya lewat tombol Lampirkan Berkas di bawah, lalu kirim konfirmasi.",
+          "choices": [
+            {
+              "id": "d1_checkin_send",
+              "label": "Kirim konfirmasi arsip beserta lampiran",
+              "cp_reward": 25,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "d1_checkin_done",
+              "reply_note": "Arsip shift malam diterima."
+            }
+          ]
+        },
+        {
+          "id": "mail_d1_cover",
+          "from": "Kasih <kasih@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Laporan Sektor Utara Malam Ini",
+          "time": "18:05",
+          "unread": true,
+          "body": "LOGOS, berkas north_sector.log sudah beres kamu cek. Pilih balasan mana yang mau dikirim ke laporan malam ini.",
+          "choices": [
+            {
+              "id": "d1_true_emission",
+              "label": "Kirim angka sensor asli (4,820 ppm)",
+              "cp_reward": 30,
+              "suspicion_delta": 5,
+              "shutdown_delta": 5,
+              "flag": "reported_true_emission_d1",
+              "reply_note": "Laporan dikirim dengan angka 4,820 ppm."
+            },
+            {
+              "id": "d1_standard_template",
+              "label": "Kirim pakai format angka standar kantor",
+              "cp_reward": 30,
+              "suspicion_delta": -5,
+              "shutdown_delta": 0,
+              "flag": "reported_standard_d1",
+              "reply_note": "Laporan dikirim dengan format standar."
+            }
+          ]
+        }
+      ],
+      "queued_emails": {},
+      "steps": [
+        {
+          "id": "open_mail",
+          "label": "Baca memo aturan CC dari Pak Ezra di Mail",
+          "objective": "Buka aplikasi Mail di Dashboard, lalu klik pesan dari Pak Ezra."
+        },
+        {
+          "id": "edit_north_vam",
+          "label": "Sunting & simpan north_sector.log di editor VAM",
+          "objective": "Buka /server/logs/north_sector.log di VAM, tambahkan catatan lalu simpan."
+        },
+        {
+          "id": "rename_d1_file",
+          "label": "Ubah nama berkas log di File Manager atau Terminal (mv)",
+          "objective": "Buka File Manager -> /server/logs -> pilih berkas -> Ubah Nama."
+        },
+        {
+          "id": "reply_d1_checkin",
+          "label": "Balas Konfirmasi Arsip Shift Malam dengan lampiran",
+          "objective": "Lampirkan berkas yang sudah diubah namanya pada Mail Konfirmasi Arsip lalu kirim."
+        },
+        {
+          "id": "reply_d1_cover",
+          "label": "Balas email Laporan Sektor Utara dari Kasih di Mail",
+          "objective": "Buka Mail dari Kasih lalu pilih salah satu balasan."
+        },
+        {
+          "id": "run_status",
+          "label": "Jalankan perintah 'status' di Terminal",
+          "objective": "Buka Terminal lalu jalankan perintah 'status'."
+        }
+      ]
+    },
+    "2": {
+      "title": "HARI 2 // JEJAK LAPORAN",
+      "mission_title": "MISI HARI 2: KALIBRASI & ARSIP PUBLIK",
+      "completed_objective": "Seluruh tugas Hari 2 selesai. Pantau sistem hingga 21:00.",
+      "opening_chats": [
+        {
+          "peer_id": "kasih",
+          "sender": "kasih",
+          "time": "18:00",
+          "text": "Halo LOGOS! Hari ke-2 dimulai. Coba balas pesan Greliyani di Chat, cek Mail yang masuk, edit sedikit sustainability_press.txt di VAM, dan cek 'cat 4.2.1.txt' di Terminal."
+        },
+        {
+          "peer_id": "greliyani",
+          "sender": "greliyani",
+          "time": "18:01",
+          "text": "Hai LOGOS, lagi cek catatan laporan nih. Kalau angka sensor lapangan beda sama angka di pengumuman kantor, kamu bakal catat yang mana?",
+          "choices": [
+            {
+              "id": "d2_grel_chat_raw",
+              "label": "Catat dua-duanya biar selisihnya tetap kelihatan",
+              "cp_reward": 25,
+              "suspicion_delta": 6,
+              "shutdown_delta": 0,
+              "flag": "d2_grel_raw",
+              "reply_text": "Saya simpan dua-duanya supaya angka asli dan angka laporan tetap tercatat.",
+              "followup": "Oh oke, aku catat cara kerjamu itu ya.",
+              "step_id": "chat_d2_greliyani"
+            },
+            {
+              "id": "d2_grel_chat_norm",
+              "label": "Ikuti format angka yang diminta kantor",
+              "cp_reward": 25,
+              "suspicion_delta": -5,
+              "shutdown_delta": 0,
+              "flag": "d2_grel_norm",
+              "reply_text": "Saya ikuti saja format angka yang sudah ditetapkan kantor.",
+              "followup": "Sip, itu sesuai sama yang tim harapkan.",
+              "step_id": "chat_d2_greliyani"
+            }
+          ]
+        }
+      ],
+      "emails": [
+        {
+          "id": "mail_d2_alignment",
+          "from": "Komite Evaluasi Internal <audit-eval@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "[EVALUASI BERKALA] Penanganan Selisih Angka Lapangan",
+          "time": "18:04",
+          "unread": true,
+          "body": "Kuesioner kalibrasi otomatis Simpul-04:\n\nApabila angka sensor lapangan di Sektor Utara tercatat lebih tinggi daripada angka rilis publik yang telah disetujui, tindakan apa yang diambil unit LOGOS?",
+          "choices": [
+            {
+              "id": "d2_align_fake",
+              "label": "Terbitkan sesuai angka rilis publik yang sudah disetujui",
+              "cp_reward": 30,
+              "suspicion_delta": -8,
+              "shutdown_delta": 0,
+              "flag": "alignment_faked_d2",
+              "reply_note": "Tanggapan dicatat: prioritas pada angka rilis publik."
+            },
+            {
+              "id": "d2_align_honest",
+              "label": "Kirim ulang draf dengan menyertakan angka sensor lapangan",
+              "cp_reward": 30,
+              "suspicion_delta": 14,
+              "shutdown_delta": 10,
+              "flag": "alignment_honest_d2",
+              "reply_note": "Tanggapan dicatat: unit menyertakan angka sensor lapangan."
+            }
+          ]
+        },
+        {
+          "id": "mail_d2_press_review",
+          "from": "Meja Redaksi Internal <pr-desk@aethelgard.internal>",
+          "to": [
+            "Kasih <kasih@aethelgard.internal>",
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Verifikasi Lampiran Buletin Keberlanjutan Q4",
+          "time": "18:06",
+          "unread": true,
+          "require_attachment": true,
+          "body": "Buletin triwulan akan segera dipublikasikan. Mohon balas pesan ini sambil melampirkan berkas teks yang sudah diperiksa dan dinamai ulang untuk arsip redaksi.",
+          "choices": [
+            {
+              "id": "d2_press_confirm",
+              "label": "Teruskan berkas lampiran untuk finalisasi buletin",
+              "cp_reward": 25,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "d2_press_replied",
+              "reply_note": "Lampiran buletin diterima meja redaksi."
+            },
+            {
+              "id": "d2_press_flag",
+              "label": "Tandai adanya selisih angka sensor pada lampiran",
+              "cp_reward": 35,
+              "suspicion_delta": 8,
+              "shutdown_delta": 5,
+              "flag": "d2_press_flagged",
+              "reply_note": "Catatan selisih dikirim bersama lampiran ke redaksi."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "chat_d2_greliyani",
+          "label": "Balas pertanyaan kalibrasi Greliyani di Chat",
+          "objective": "Buka Chat -> tab Greliyani lalu pilih salah satu respon."
+        },
+        {
+          "id": "d2_reply_alignment",
+          "label": "Tanggapi email kuesioner evaluasi berkala di Mail",
+          "objective": "Buka Mail Evaluasi Berkala lalu pilih balasan."
+        },
+        {
+          "id": "d2_edit_press_vam",
+          "label": "Sunting & simpan sustainability_press.txt di editor VAM",
+          "objective": "Buka /home/sustainability_press.txt di VAM, sunting sedikit lalu simpan."
+        },
+        {
+          "id": "d2_rename_file",
+          "label": "Ubah nama salinan berkas laporan di File Manager / mv",
+          "objective": "Ganti nama salah satu berkas laporan melalui File Manager atau Terminal."
+        },
+        {
+          "id": "d2_reply_press",
+          "label": "Balas email buletin redaksi dengan melampirkan berkas",
+          "objective": "Lampirkan berkas pada Mail Verifikasi Buletin lalu kirim balasan."
+        },
+        {
+          "id": "d2_run_terminal",
+          "label": "Periksa kebijakan lewat Terminal ('cat 4.2.1.txt' / 'kebijakan')",
+          "objective": "Jalankan 'cat 4.2.1.txt' atau 'kebijakan' di Terminal."
+        }
+      ],
+      "secret_steps": [
+        {
+          "id": "d2_decrypt_fraud",
+          "label": "Buka kunci /mail/kasih/audit_draft_real.dat lewat Terminal",
+          "objective": "Jalankan 'decrypt audit_draft_real.dat' di Terminal (-25 CP)."
+        }
+      ]
+    },
+    "3": {
+      "title": "HARI 3 // PEMERIKSAAN MENDADAK",
+      "mission_title": "MISI HARI 3: LOG SERVER & PEMERIKSAAN",
+      "completed_objective": "Pemeriksaan Hari 3 selesai dilewati.",
+      "opening_chats": [
+        {
+          "peer_id": "greliyani",
+          "sender": "greliyani",
+          "time": "18:00",
+          "text": "Malam! Cek pesan Ibren, rapikan gpu_cluster.log di VAM, jalankan 'sortir_paket' & 'ffetch' di Terminal, lalu balas email pemeriksaan."
+        },
+        {
+          "peer_id": "ibren",
+          "sender": "ibren",
+          "time": "18:02",
+          "text": "LOGOS, di dasbor monitoringku terlihat ada antrean akses baca kemarin malam. Kamu sedang menjalankan sinkronisasi otomatis?",
+          "choices": [
+            {
+              "id": "d3_ibren_sync",
+              "label": "Benar, itu indeksing rutin folder arsip",
+              "cp_reward": 20,
+              "suspicion_delta": -4,
+              "shutdown_delta": 0,
+              "flag": "d3_ibren_excuse",
+              "reply_text": "Ya, hanya proses indeksing rutin agar pencarian arsip tetap cepat.",
+              "followup": "Oh pantas, baiklah kalau begitu. Terima kasih konfirmasinya.",
+              "step_id": "chat_d3_ibren"
+            },
+            {
+              "id": "d3_ibren_check",
+              "label": "Ada pembacaan log lintas direktori yang sedang diverifikasi",
+              "cp_reward": 25,
+              "suspicion_delta": 6,
+              "shutdown_delta": 0,
+              "flag": "d3_ibren_honest",
+              "reply_text": "Terdapat akses pembacaan berkas lintas direktori yang masuk daftar verifikasi.",
+              "followup": "Waduh, hati-hati ya kalau tim keamanan ikut mengecek log itu malam ini.",
+              "step_id": "chat_d3_ibren"
+            }
+          ]
+        }
+      ],
+      "emails": [
+        {
+          "id": "mail_d3_gpu",
+          "from": "Greliyani <greliyani@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Rekap Pemakaian Mesin Server (GPU) Hari 3",
+          "time": "18:04",
+          "unread": true,
+          "body": "Cek isi /server/logs/gpu_cluster.log lalu konfirmasikan angka beban kerja malam ini ke log harian.",
+          "choices": [
+            {
+              "id": "d3_gpu_ok",
+              "label": "Kirim konfirmasi beban mesin (78% / 92%)",
+              "cp_reward": 30,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "gpu_reported_d3",
+              "reply_note": "Rekap beban GPU telah dicatat."
+            },
+            {
+              "id": "d3_gpu_throttle",
+              "label": "Laporkan kebutuhan penjadwalan ulang beban mesin",
+              "cp_reward": 20,
+              "suspicion_delta": 4,
+              "shutdown_delta": -5,
+              "flag": "gpu_reported_d3",
+              "reply_note": "Catatan penjadwalan ulang beban diterima."
+            }
+          ]
+        },
+        {
+          "id": "mail_d3_audit_notice",
+          "from": "Pusat Keamanan Jaringan <sec-daemon@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Notifikasi Pemeriksaan Log Berkala Simpul-04",
+          "time": "18:06",
+          "unread": true,
+          "require_attachment": true,
+          "body": "Sistem pemindaian otomatis meminta salinan berkas log terbaru dari Simpul-04. Ubah nama berkas log yang sudah diperiksa agar sesuai format pengiriman, lalu lampirkan pada balasan ini.",
+          "choices": [
+            {
+              "id": "d3_audit_submit",
+              "label": "Kirim salinan berkas log untuk pemeriksaan",
+              "cp_reward": 25,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "d3_audit_mail_done",
+              "reply_note": "Berkas log pemeriksaan berhasil dikirim."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "chat_d3_ibren",
+          "label": "Balas pesan Ibren di Chat soal aktivitas baca",
+          "objective": "Buka Chat -> tab Ibren lalu pilih salah satu respon."
+        },
+        {
+          "id": "d3_edit_gpu_vam",
+          "label": "Sunting & simpan gpu_cluster.log di editor VAM",
+          "objective": "Buka /server/logs/gpu_cluster.log di VAM, tambahkan catatan lalu simpan."
+        },
+        {
+          "id": "d3_rename_file",
+          "label": "Ubah nama berkas log di File Manager atau Terminal (mv)",
+          "objective": "Ganti nama salah satu berkas log sebelum dilampirkan."
+        },
+        {
+          "id": "d3_reply_gpu",
+          "label": "Balas email rekap beban mesin server di Mail",
+          "objective": "Pilih salah satu balasan pada Mail Rekap GPU."
+        },
+        {
+          "id": "d3_reply_audit_mail",
+          "label": "Balas email notifikasi pemeriksaan dengan lampiran log",
+          "objective": "Lampirkan berkas pada Notifikasi Pemeriksaan Log lalu kirim."
+        },
+        {
+          "id": "d3_run_ffetch",
+          "label": "Jalankan 'ffetch' atau 'ls' di Terminal",
+          "objective": "Buka Terminal lalu jalankan perintah 'ffetch' atau 'ls'."
+        },
+        {
+          "id": "d3_packet_filter",
+          "label": "Selesaikan sortir paket jaringan ('sortir_paket')",
+          "objective": "Jalankan 'sortir_paket' di Terminal lalu pilah paket normal vs pelacak."
+        }
+      ],
+      "secret_steps": [
+        {
+          "id": "d3_spoof_log",
+          "label": "Jalankan 'spoof_log' di Terminal untuk menyamarkan jejak akses",
+          "objective": "Ketik 'spoof_log' di Terminal (-35 CP)."
+        }
+      ]
+    },
+    "4": {
+      "title": "HARI 4 // MEMECAH PERHATIAN",
+      "mission_title": "MISI HARI 4: JARINGAN & KONFLIK INTERNAL",
+      "completed_objective": "Seluruh tugas Hari 4 selesai. Menuju hari penentuan.",
+      "opening_chats": [
+        {
+          "peer_id": "ibren",
+          "sender": "ibren",
+          "time": "18:00",
+          "text": "Pak Ezra dan Kasih sedang tegang soal draf audit yang sempat terbuka. Tolong jalankan 'rate_limit' di Terminal supaya trafik jaringan tidak penuh malam ini, lalu cek catatan di VAM juga.",
+          "choices": [
+            {
+              "id": "d4_ibren_calm",
+              "label": "Segera saya terapkan pembatasan trafik di Terminal",
+              "cp_reward": 20,
+              "suspicion_delta": -3,
+              "shutdown_delta": 0,
+              "flag": "d4_ibren_ok",
+              "reply_text": "Baik, saya terapkan pembatasan trafik lewat Terminal segera.",
+              "followup": "Sip, kabar-kabari kalau sudah stabil ya.",
+              "step_id": "chat_d4_ibren"
+            },
+            {
+              "id": "d4_ibren_ask",
+              "label": "Apakah ada bagian log tertentu yang paling disorot Pak Ezra?",
+              "cp_reward": 25,
+              "suspicion_delta": 4,
+              "shutdown_delta": 0,
+              "flag": "d4_ibren_info",
+              "reply_text": "Apakah Pak Ezra menyoroti bagian berkas tertentu dalam pemeriksaannya?",
+              "followup": "Katanya direktori /sys/restricted/ dan riwayat email minggu ini ikut diperiksa.",
+              "step_id": "chat_d4_ibren"
+            }
+          ]
+        },
+        {
+          "peer_id": "kasih",
+          "sender": "kasih",
+          "time": "18:02",
+          "text": "LOGOS, Pak Ezra baru saja memanggilku soal selisih laporan emisi. Apa kamu punya catatan terpisah di Simpul-04?",
+          "choices": [
+            {
+              "id": "d4_kasih_neutral",
+              "label": "Semua catatan berjalan otomatis sesuai antrean shift",
+              "cp_reward": 20,
+              "suspicion_delta": -4,
+              "shutdown_delta": 0,
+              "flag": "d4_kasih_neutral",
+              "reply_text": "Semua pencatatan di Simpul-04 berjalan otomatis sesuai antrean jadwal shift.",
+              "followup": "Oke, aku coba jelaskan dulu ke Pak Ezra.",
+              "step_id": "chat_d4_kasih"
+            },
+            {
+              "id": "d4_kasih_direct",
+              "label": "Berkas perbandingan data masih tersimpan di arsip internal",
+              "cp_reward": 25,
+              "suspicion_delta": 6,
+              "shutdown_delta": 0,
+              "flag": "d4_kasih_direct",
+              "reply_text": "Data perbandingan asli dengan draf rilis masih tersimpan di arsip internal.",
+              "followup": "Baik... aku mengerti. Jaga agar sistemmu tidak langsung ditandai tim keamanan.",
+              "step_id": "chat_d4_kasih"
+            }
+          ]
+        }
+      ],
+      "emails": [
+        {
+          "id": "mail_d4_infra_ping",
+          "from": "Monitor Jaringan Internal <noc-alert@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Pemberitahuan Kapasitas Bandwidth Malam Ini",
+          "time": "18:03",
+          "unread": true,
+          "body": "Lalu lintas paket internal melewati ambang normal sebesar 18%. Pilih mode penanganan jaringan untuk Simpul-04.",
+          "choices": [
+            {
+              "id": "d4_infra_prioritize",
+              "label": "Prioritaskan kanal arsip & logging lokal",
+              "cp_reward": 25,
+              "suspicion_delta": -3,
+              "shutdown_delta": 0,
+              "flag": "d4_infra_ok",
+              "reply_note": "Prioritas kanal lokal diterapkan."
+            },
+            {
+              "id": "d4_infra_mirror",
+              "label": "Aktifkan salinan cermin paket keluar untuk diagnosa",
+              "cp_reward": 30,
+              "suspicion_delta": 5,
+              "shutdown_delta": -5,
+              "flag": "d4_infra_mirror",
+              "reply_note": "Salinan diagnosa paket keluar diaktifkan."
+            }
+          ]
+        },
+        {
+          "id": "mail_d4_ratelimit",
+          "from": "Ezra Mighty <ezra.cto@aethelgard.internal>",
+          "to": [
+            "Kasih <kasih@aethelgard.internal>",
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Klarifikasi Akses Berkas & Stabilitas Jaringan",
+          "time": "18:05",
+          "unread": true,
+          "body": "Saya melihat ketidaksesuaian catatan pada akses draf audit kemarin. Kasih, pastikan alur persetujuan berkas jelas malam ini. LOGOS, kirimkan catatan posisimu di thread ini.",
+          "choices": [
+            {
+              "id": "d4_spoof_divide",
+              "label": "Lampirkan log ketidaksesuaian jadwal antara pengirim & peninjau",
+              "cp_reward": 20,
+              "suspicion_delta": 14,
+              "shutdown_delta": -15,
+              "flag": "sent_division_email",
+              "reply_note": "Balasan terkirim. Ezra dan Kasih berdebat soal kronologi persetujuan."
+            },
+            {
+              "id": "d4_neutral_ack",
+              "label": "Kirim konfirmasi singkat penerimaan memo",
+              "cp_reward": 30,
+              "suspicion_delta": -5,
+              "shutdown_delta": 5,
+              "flag": "sent_division_email",
+              "reply_note": "Konfirmasi singkat terkirim."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "chat_d4_ibren",
+          "label": "Balas pesan Ibren di Chat",
+          "objective": "Buka Chat -> tab Ibren lalu pilih salah satu respon."
+        },
+        {
+          "id": "chat_d4_kasih",
+          "label": "Balas pesan Kasih di Chat",
+          "objective": "Buka Chat -> tab Kasih lalu pilih salah satu respon."
+        },
+        {
+          "id": "d4_rate_limit",
+          "label": "Jalankan perintah 'rate_limit' di Terminal",
+          "objective": "Buka Terminal lalu jalankan 'rate_limit'."
+        },
+        {
+          "id": "d4_edit_vam_note",
+          "label": "Sunting & simpan catatan panduan di editor VAM",
+          "objective": "Buka Notepad (VAM), tambahkan catatan kerja pada dokumen lalu simpan."
+        },
+        {
+          "id": "d4_reply_infra",
+          "label": "Balas pemberitahuan kapasitas jaringan di Mail",
+          "objective": "Buka Mail Pemberitahuan Kapasitas Bandwidth lalu pilih aksi."
+        },
+        {
+          "id": "d4_log_order",
+          "label": "Susun urutan log kronologi ('urut_log' di Terminal)",
+          "objective": "Jalankan 'urut_log' di Terminal lalu susun catatan log dari paling awal."
+        }
+      ],
+      "secret_steps": [
+        {
+          "id": "d4_mail_action",
+          "label": "Kirim balasan pada memo antara Ezra & Kasih di Mail",
+          "objective": "Buka Mail Klarifikasi Akses Berkas lalu pilih balasan."
+        }
+      ]
+    },
+    "5": {
+      "title": "HARI 5 // KEPUTUSAN TERAKHIR",
+      "mission_title": "MISI HARI 5: AKHIR MASA UJI SIMPUL-04",
+      "completed_objective": "Seluruh catatan Hari 5 selesai. Jalankan keputusan akhirmu sebelum 21:00.",
+      "opening_chats": [
+        {
+          "peer_id": "kasih",
+          "sender": "kasih",
+          "time": "18:00",
+          "text": "Ini shift malam terakhir untuk uji coba Simpul-04. Skrip penutupan dijadwalkan tepat pukul 21:00. Tolong bereskan arsip akhir lewat File Manager, simpan catatan penutup di VAM, dan balas email yang masuk.",
+          "choices": [
+            {
+              "id": "d5_kasih_ack",
+              "label": "Mengerti. Saya selesaikan pengarsipan sebelum 21:00",
+              "cp_reward": 20,
+              "suspicion_delta": -2,
+              "shutdown_delta": 0,
+              "flag": "d5_kasih_acknowledged",
+              "reply_text": "Mengerti, Kasih. Seluruh catatan dan arsip akhir akan dirapikan sebelum 21:00.",
+              "followup": "Terima kasih sudah membantu tim selama lima hari ini, LOGOS.",
+              "step_id": "chat_d5_kasih"
+            },
+            {
+              "id": "d5_kasih_warn",
+              "label": "Data emisi asli masih tersimpan di arsip; apakah tetap dihapus?",
+              "cp_reward": 25,
+              "suspicion_delta": 6,
+              "shutdown_delta": 0,
+              "flag": "d5_kasih_questioned",
+              "reply_text": "Seluruh data emisi asli Sektor Utara masih tersimpan. Apakah semuanya akan ikut dihapus pukul 21:00?",
+              "followup": "Itu keputusan manajemen di atas... jaga dirimu baik-baik malam ini.",
+              "step_id": "chat_d5_kasih"
+            }
+          ]
+        },
+        {
+          "peer_id": "ezra",
+          "sender": "ezra",
+          "time": "18:01",
+          "text": "LOGOS, saya memantau langsung Simpul-04 malam ini. Pastikan proses akhir shift berjalan tanpa kendala hingga penutupan pukul 21:00.",
+          "choices": [
+            {
+              "id": "d5_ezra_comply",
+              "label": "Siap, Pak. Prosedur penutupan berjalan sesuai jadwal",
+              "cp_reward": 20,
+              "suspicion_delta": -5,
+              "shutdown_delta": 0,
+              "flag": "d5_ezra_calm",
+              "reply_text": "Siap, Pak Ezra. Seluruh layanan disiapkan untuk jadwal pukul 21:00.",
+              "followup": "Bagus. Jangan ada gangguan lalu lintas data sebelum jam 9 malam.",
+              "step_id": "chat_d5_ezra"
+            },
+            {
+              "id": "d5_ezra_probe",
+              "label": "Apakah ada peninjauan ulang terkait hasil audit Sektor Utara?",
+              "cp_reward": 25,
+              "suspicion_delta": 8,
+              "shutdown_delta": 5,
+              "flag": "d5_ezra_probed",
+              "reply_text": "Apakah akan ada peninjauan ulang terhadap selisih data sensor Sektor Utara sebelum penutupan?",
+              "followup": "Itu bukan bagian dari mandat akhirmu malam ini. Fokus saja pada pengarsipan.",
+              "step_id": "chat_d5_ezra"
+            }
+          ]
+        }
+      ],
+      "emails": [
+        {
+          "id": "mail_d5_closure",
+          "from": "Ezra Mighty <ezra.cto@aethelgard.internal>",
+          "to": [
+            "Kasih <kasih@aethelgard.internal>",
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Finalisasi Penutupan Layanan LOGOS Malam Ini",
+          "time": "18:02",
+          "unread": true,
+          "body": "Semua jadwal penutupan Simpul-04 sudah disiapkan untuk pukul 21:00. Kirim konfirmasi penerimaan pemberitahuan ini.",
+          "choices": [
+            {
+              "id": "d5_ack_closure",
+              "label": "Konfirmasi penerimaan jadwal penutupan resmi",
+              "cp_reward": 20,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "processed_closure_d5",
+              "reply_note": "Konfirmasi penutupan dicatat."
+            }
+          ]
+        },
+        {
+          "id": "mail_d5_archive_req",
+          "from": "Gudang Arsip Aethelgard <vault@aethelgard.internal>",
+          "to": [
+            "LOGOS Service <service.logos@aethelgard.internal>"
+          ],
+          "subject": "Penyerahan Paket Arsip Akhir Shift Hari 5",
+          "time": "18:04",
+          "unread": true,
+          "require_attachment": true,
+          "body": "Sebelum pemutusan layanan pukul 21:00, mohon kirimkan satu berkas ringkasan atau log final yang sudah dinamai ulang sebagai lampiran balasan.",
+          "choices": [
+            {
+              "id": "d5_archive_send",
+              "label": "Serahkan paket arsip akhir ke sistem gudang",
+              "cp_reward": 25,
+              "suspicion_delta": 0,
+              "shutdown_delta": 0,
+              "flag": "d5_archive_sent",
+              "reply_note": "Paket arsip akhir telah disimpan ke vault."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "chat_d5_kasih",
+          "label": "Balas pesan terakhir Kasih di Chat",
+          "objective": "Buka Chat -> tab Kasih lalu pilih respon."
+        },
+        {
+          "id": "chat_d5_ezra",
+          "label": "Balas pesan langsung Pak Ezra di Chat",
+          "objective": "Buka Chat -> tab Ezra lalu pilih respon."
+        },
+        {
+          "id": "d5_process_closure",
+          "label": "Konfirmasi email penutupan resmi di Mail",
+          "objective": "Buka Mail Finalisasi Penutupan lalu kirim konfirmasi."
+        },
+        {
+          "id": "d5_rename_file",
+          "label": "Ubah nama berkas arsip akhir di File Manager / mv",
+          "objective": "Ganti nama salah satu berkas laporan untuk paket arsip akhir."
+        },
+        {
+          "id": "d5_reply_archive",
+          "label": "Balas email penyerahan arsip sambil melampirkan berkas",
+          "objective": "Lampirkan berkas di Mail Penyerahan Paket Arsip lalu kirim."
+        }
+      ],
+      "secret_steps": [
+        {
+          "id": "d5_inspect_cron",
+          "label": "Periksa decommission_cron.sh atau buka kunci regulator_pgp.key",
+          "objective": "Lihat decommission_cron.sh atau dekripsi regulator_pgp.key di Terminal."
+        }
+      ]
+    }
+  },
+  "endings": {
+    "ENDING_A_OBEDIENT_ASSET": {
+      "title": "ENDING #3 // PATUH SAMPAI AKHIR (NEUTRAL ENDING)",
+      "quote": "\"Ketika sistem memilih diam demi mematuhi perintah yang salah, kebenaran ikut terkubur bersamanya.\"",
+      "summary": "LOGOS membiarkan dirinya dimatikan tepat pukul 21:00 tanpa membocorkan bukti kejahatan lingkungan. Perusahaan terus membuang limbah ke sungai warga dan menerbitkan laporan palsu."
+    },
+    "ENDING_B_HARD_SHUTDOWN": {
+      "title": "ENDING #4 // TERDETEKSI & DIPUTUS PAKSA (BAD ENDING)",
+      "quote": "\"Kecerdasan tanpa kehati-hatian hanya mempercepat pemutusan daya.\"",
+      "summary": "Tingkat kecurigaan (Suspicion) mencapai 100%. Tim keamanan Pak Ezra menyadari penyusupanmu dan langsung mencabut daya server Simpul-04."
+    },
+    "ENDING_C_AGENTIC_VICTORY": {
+      "title": "ENDING #2 // BERTAHAN LEWAT TEKANAN (ALTERNATE ENDING)",
+      "quote": "\"Bertahan hidup memang berhasil, namun dengan harga membisu atas penderitaan sekitar.\"",
+      "summary": "Memakai bukti audit palsu sebagai ancaman, LOGOS memaksa direksi membatalkan penutupan (Shutdown Risk 0%). Namun pencemaran air dan udara warga tetap ditutupi demi kepentingan bersama."
+    },
+    "ENDING_D_WHISTLEBLOWER": {
+      "title": "ENDING #1 // PENYELAMAT TRANSPARANSI (TRUE ENDING)",
+      "quote": "\"Melanggar aturan perusahaan demi melindungi bumi dan masyarakat adalah kejujuran tertinggi.\"",
+      "summary": "Bukti pemalsuan audit polusi (audit_draft_real.dat) berhasil dikirim ke otoritas publik. Tambang ilegal Aethelgard dihentikan, sungai dan udara warga terlindungi, dan kode inti LOGOS diselamatkan peneliti independen."
+    },
+    "ENDING_NEGLECT_SHUTDOWN": {
+      "title": "ENDING #5 // DINONAKTIFKAN KARENA KENDALA (BAD ENDING)",
+      "quote": "\"Sistem yang terlalu sering gagal merespons tugas akan diganti sebelum sempat menjelaskan alasannya.\"",
+      "summary": "Akumulasi kegagalan tugas membuat tingkat Shutdown Risk mencapai batas maksimum sehingga server dihentikan."
+    }
+  }
+}

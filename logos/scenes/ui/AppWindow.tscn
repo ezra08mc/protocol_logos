@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/app_window.gd" id="1_script"]
+
+[node name="AppWindow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 0)
+theme_type_variation = &"WindowPanel"
+script = ExtResource("1_script")
+
+[node name="Frame" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+mouse_filter = 2
+
+[node name="TitleBar" type="PanelContainer" parent="Frame"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Frame/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 2
+
+[node name="Row" type="HBoxContainer" parent="Frame/TitleBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Frame/TitleBar/Margin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MicroBright"
+text = "APLIKASI"
+
+[node name="CloseButton" type="Button" parent="Frame/TitleBar/Margin/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 22)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "x"
+
+[node name="Content" type="MarginContainer" parent="Frame"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2

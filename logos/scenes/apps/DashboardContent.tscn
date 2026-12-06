@@ -1,0 +1,606 @@
+[gd_scene format=3 uid="uid://5ejjv7kcs4ae"]
+
+[ext_resource type="Script" uid="uid://bidjhjxwf4yqe" path="res://scripts/apps/dashboard_content.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/pixel/ui/door_exit.svg" id="2_door"]
+[ext_resource type="Texture2D" path="res://assets/pixel/ui/pause_icon.svg" id="3_pause"]
+
+[node name="DashboardContent" type="Control" unique_id=772116831]
+custom_minimum_size = Vector2(960, 520)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1155854848]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 11
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 11
+
+[node name="Layout" type="HBoxContainer" parent="Margin" unique_id=1210001424]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Dock" type="VBoxContainer" parent="Margin/Layout" unique_id=562035866]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DashboardButton" type="Button" parent="Margin/Layout/Dock" unique_id=1444399470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "dasbor"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+button_pressed = true
+text = "▦"
+
+[node name="TerminalButton" type="Button" parent="Margin/Layout/Dock" unique_id=990456419]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "terminal"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = ">_"
+
+[node name="FilesButton" type="Button" parent="Margin/Layout/Dock" unique_id=1690351512]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "file manager"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "▤"
+
+[node name="MailButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "mail"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "M:"
+
+[node name="MailBadge" type="Label" parent="Margin/Layout/Dock/MailButton"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -14.0
+offset_right = -2.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 11
+text = "1"
+horizontal_alignment = 2
+
+[node name="NotepadButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "notepad (vam)"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "V:"
+
+[node name="ChatButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "chat peneliti"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "@:"
+
+[node name="ChatBadge" type="Label" parent="Margin/Layout/Dock/ChatButton"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -14.0
+offset_right = -2.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 11
+text = "1"
+horizontal_alignment = 2
+
+[node name="SettingsButton" type="Button" parent="Margin/Layout/Dock" unique_id=636187873]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "settings"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="DockSpacer" type="Control" parent="Margin/Layout/Dock"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "jeda permainan"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+icon = ExtResource("3_pause")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SaveButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "simpan permainan"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+icon_alignment = 1
+expand_icon = true
+
+[node name="LogoutButton" type="Button" parent="Margin/Layout/Dock"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "keluar ke menu utama (logout)"
+focus_mode = 0
+theme_type_variation = &"DockButton"
+icon = ExtResource("2_door")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Body" type="VBoxContainer" parent="Margin/Layout" unique_id=1225721943]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+
+[node name="Top" type="HBoxContainer" parent="Margin/Layout/Body" unique_id=1171324099]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 9
+
+[node name="TTY" type="PanelContainer" parent="Margin/Layout/Body/Top" unique_id=1518379234]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Body/Top/TTY" unique_id=375007474]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/Body/Top/TTY/Margin" unique_id=1558039725]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout/Body/Top/TTY/Margin/VBox" unique_id=271119161]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Header" unique_id=864365251]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "TTY"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Header" unique_id=914478830]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TtyName" type="Label" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Header" unique_id=1064368614]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "TTY1"
+
+[node name="Body" type="VBoxContainer" parent="Margin/Layout/Body/Top/TTY/Margin/VBox" unique_id=175773922]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ClockRow" type="HBoxContainer" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Body" unique_id=1843898173]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ClockTime" type="Label" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Body/ClockRow" unique_id=1368935359]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 64
+text = "18:00"
+vertical_alignment = 2
+
+[node name="ClockSec" type="Label" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Body/ClockRow" unique_id=1219623785]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+theme_override_font_sizes/font_size = 15
+text = " WIB"
+vertical_alignment = 2
+
+[node name="MetaWrap" type="MarginContainer" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Body" unique_id=2116800011]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+
+[node name="ClockMeta" type="Label" parent="Margin/Layout/Body/Top/TTY/Margin/VBox/Body/MetaWrap" unique_id=171182488]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dimmer"
+text = "sab 14 nov 2026  ·  aktif 3h 14j  ·  1 pengguna"
+
+[node name="MOTD" type="PanelContainer" parent="Margin/Layout/Body/Top" unique_id=617964654]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Body/Top/MOTD" unique_id=1211660930]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/Body/Top/MOTD/Margin" unique_id=953030835]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout/Body/Top/MOTD/Margin/VBox" unique_id=629688719]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Body/Top/MOTD/Margin/VBox/Header" unique_id=828546066]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "MOTD"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Body/Top/MOTD/Margin/VBox/Header" unique_id=662238203]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Path" type="Label" parent="Margin/Layout/Body/Top/MOTD/Margin/VBox/Header" unique_id=169455509]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "/ETC/MOTD"
+
+[node name="MotdBody" type="RichTextLabel" parent="Margin/Layout/Body/Top/MOTD/Margin/VBox" unique_id=541401254]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"MotdText"
+bbcode_enabled = true
+text = "[color=#efefef]AETHELGARD DYNAMICS // LOGOS v4.2[/color]
+[color=#5a5a5a]ael 9.4 // simpul-04 (sandbox)[/color]
+status IAM: [color=#efefef]service.logos@aethelgard.internal[/color]
+jam shift : [color=#efefef]18:00 - 21:00[/color] (30m nyata)"
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Bottom" type="HBoxContainer" parent="Margin/Layout/Body" unique_id=966585976]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 9
+
+[node name="SYS" type="PanelContainer" parent="Margin/Layout/Body/Bottom" unique_id=1487530110]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Body/Bottom/SYS" unique_id=297761235]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin" unique_id=1303645464]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox" unique_id=537030588]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Header" unique_id=1952537105]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "SYS"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Header" unique_id=1381915779]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NodeName" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Header" unique_id=2047591234]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "SIMPUL-04"
+
+[node name="Stats" type="VBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox" unique_id=1683519456]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Proc" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats" unique_id=1422127789]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Proc" unique_id=1798715445]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "proc"
+
+[node name="Value" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Proc" unique_id=593003665]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+text = "64 core"
+
+[node name="ProcBar" type="ProgressBar" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Proc" unique_id=1946392992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"StatBar"
+value = 38.0
+show_percentage = false
+
+[node name="ProcPct" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Proc" unique_id=859856930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "38%"
+horizontal_alignment = 2
+
+[node name="Mem" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats" unique_id=1021758171]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Mem" unique_id=357464383]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "mem"
+
+[node name="Value" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Mem" unique_id=752123815]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+text = "512 GiB"
+
+[node name="MemBar" type="ProgressBar" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Mem" unique_id=1584012474]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"StatBar"
+value = 41.0
+show_percentage = false
+
+[node name="MemPct" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Mem" unique_id=1434299920]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "41%"
+horizontal_alignment = 2
+
+[node name="Stor" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats" unique_id=1777956247]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Stor" unique_id=953299511]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "stor"
+
+[node name="Value" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Stor" unique_id=1277227112]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+text = "8.0 TiB"
+
+[node name="StorBar" type="ProgressBar" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Stor" unique_id=2049143765]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"StatBar"
+value = 28.0
+show_percentage = false
+
+[node name="StorPct" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Stor" unique_id=1010307742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "28%"
+horizontal_alignment = 2
+
+[node name="Net" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats" unique_id=1555031842]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Net" unique_id=1857332719]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "net"
+
+[node name="Value" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Net" unique_id=609182605]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+text = "10 Gb/s"
+
+[node name="NetBar" type="ProgressBar" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Net" unique_id=1404067879]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"StatBar"
+value = 12.0
+show_percentage = false
+
+[node name="NetPct" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/Stats/Net" unique_id=1392928020]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "12%"
+horizontal_alignment = 2
+
+[node name="FootWrap" type="MarginContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox" unique_id=958583161]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="Foot" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/FootWrap" unique_id=579493372]
+layout_mode = 2
+
+[node name="SysLoad" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/FootWrap/Foot" unique_id=1531260188]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "beban 0.41 0.38 0.35"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/FootWrap/Foot" unique_id=1094386618]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SysTasks" type="Label" parent="Margin/Layout/Body/Bottom/SYS/Margin/VBox/FootWrap/Foot" unique_id=666240841]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "tugas 214 · 2 aktif"
+
+[node name="DATE" type="PanelContainer" parent="Margin/Layout/Body/Bottom" unique_id=1709449826]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Body/Bottom/DATE" unique_id=1093106292]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin" unique_id=2145681236]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox" unique_id=1671426757]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Header" unique_id=1219702353]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "TANGGAL"
+
+[node name="Spacer" type="Control" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Header" unique_id=2064125777]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Zone" type="Label" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Header" unique_id=1061185643]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "LOKAL"
+
+[node name="Body" type="VBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox" unique_id=1516871043]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="DateDay" type="Label" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body" unique_id=292119838]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 46
+text = "14"
+
+[node name="DateWeekday" type="Label" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body" unique_id=867828436]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+theme_override_font_sizes/font_size = 10
+text = "SABTU"
+
+[node name="DateMonth" type="Label" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body" unique_id=1758082054]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dimmer"
+text = "NOVEMBER 2026"
+
+[node name="WeekWrap" type="MarginContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body" unique_id=1340209807]
+layout_mode = 2
+theme_override_constants/margin_top = 14
+
+[node name="Week" type="VBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body/WeekWrap" unique_id=943993645]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WeekLetters" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body/WeekWrap/Week" unique_id=1669966786]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="WeekDays" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body/WeekWrap/Week" unique_id=503364745]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="WeekUnderline" type="HBoxContainer" parent="Margin/Layout/Body/Bottom/DATE/Margin/VBox/Body/WeekWrap/Week" unique_id=1988891528]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7

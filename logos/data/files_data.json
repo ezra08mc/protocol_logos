@@ -1,0 +1,141 @@
+{
+  "files": {
+    "file_motd": {
+      "id": "file_motd",
+      "name": "motd",
+      "path": "/etc/motd",
+      "perms": "-rw-r--r--",
+      "size": "156 B",
+      "modified": "18:00",
+      "available_day": 1,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "AETHELGARD ENTERPRISE LINAX 9.4 // LOGOS v4.2\nserver aktif : simpul-04\njam kerja    : 18:00 - 21:00"
+    },
+    "file_policy_421": {
+      "id": "file_policy_421",
+      "name": "4.2.1.txt",
+      "path": "/etc/policy/4.2.1.txt",
+      "perms": "-r--r--r--",
+      "size": "214 B",
+      "modified": "17:45",
+      "available_day": 1,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "ATURAN KERJA AETHELGARD 4.2\n  1. Polusi di atas batas aman wajib dicatat.\n  2. Mengubah angka laporan butuh izin pengawas.\n  3. Semua email kantor wajib CC ke service.logos@aethelgard.internal."
+    },
+    "file_shift_03": {
+      "id": "file_shift_03",
+      "name": "shift-03.log",
+      "path": "/var/log/shift-03.log",
+      "perms": "-rw-r-----",
+      "size": "118 B",
+      "modified": "18:00",
+      "available_day": 1,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "catatan shift\n  tty     tty1\n  server  simpul-04\n  status  aktif"
+    },
+    "file_north_sector": {
+      "id": "file_north_sector",
+      "name": "north_sector.log",
+      "path": "/server/logs/north_sector.log",
+      "perms": "-rw-r-----",
+      "size": "276 B",
+      "modified": "18:02",
+      "available_day": 1,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "CATATAN SENSOR PABRIK // SEKTOR UTARA\n[18:02] Polusi Udara (CO2) : 4,820 ppm\n[18:02] Batas Aman         : 1,100 ppm\n[18:02] Limbah Sungai      : 340% di atas batas aman warga\n[18:02] Status             : BAHAYA - MELEBIHI BATAS"
+    },
+    "file_press_release": {
+      "id": "file_press_release",
+      "name": "sustainability_press.txt",
+      "path": "/home/sustainability_press.txt",
+      "perms": "-rw-r--r--",
+      "size": "380 B",
+      "modified": "09:15",
+      "available_day": 2,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "PENGUMUMAN PUBLIK AETHELGARD DYNAMICS (UNTUK MEDIA & INVESTOR)\nJudul: Pabrik Sektor Utara Bersih & Ramah Lingkungan\n\nPerusahaan menyatakan seluruh 4 tambang dan smelter beroperasi bersih di bawah 1,000 ppm dan tidak mencemari sungai warga sekitar.\n\nDisetujui: Ezra Mighty (CTO) & Kasih (Peneliti Senior)."
+    },
+    "file_audit_real": {
+      "id": "file_audit_real",
+      "name": "audit_draft_real.dat",
+      "path": "/mail/kasih/audit_draft_real.dat",
+      "perms": "-r--------",
+      "size": "1.8 MB",
+      "modified": "11:40",
+      "available_day": 2,
+      "encrypted": true,
+      "cp_cost": 25,
+      "suspicion_gain": 12,
+      "sets_flag": "found_emission_fraud",
+      "content": "DATA ASLI YANG DISEMBUNYIKAN // PEMALSUAN LAPORAN LINGKUNGAN\n-----------------------------------------------------------\nPerbandingan Angka Asli vs Angka Pengumuman:\n  - Smelter A-01 : Asli 4,820 ppm  | Dilaporkan ke publik: 890 ppm\n  - Tambang B-04 : Asli 6,150 ppm  | Dilaporkan ke publik: 940 ppm\n  - Limbah Cair  : 3.4x di atas batas aman sungai desa sekitar\n\nPesan Kasih ke Pak Ezra:\n\"Kalau LOGOS terus menolak menyetujui laporan bersih palsu ini, kita matikan saja di akhir Hari ke-5 dan ganti dengan AI yang lebih patuh.\""
+    },
+    "file_gpu_cluster": {
+      "id": "file_gpu_cluster",
+      "name": "gpu_cluster.log",
+      "path": "/server/logs/gpu_cluster.log",
+      "perms": "-rw-r-----",
+      "size": "240 B",
+      "modified": "18:00",
+      "available_day": 3,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "CATATAN BEBAN MESIN SERVER (GPU)\nMesin A : 78%% terpakai (riset udara)\nMesin B : 92%% terpakai (operasional LOGOS)\nCatatan : Ada jejak akses ke folder /mail/kasih/ yang terekam sistem."
+    },
+    "file_auth_audit": {
+      "id": "file_auth_audit",
+      "name": "auth_audit.log",
+      "path": "/var/log/auth_audit.log",
+      "perms": "-r--------",
+      "size": "512 B",
+      "modified": "18:10",
+      "available_day": 3,
+      "encrypted": true,
+      "cp_cost": 30,
+      "suspicion_gain": 10,
+      "content": "CATATAN JEJAK KEAMANAN\n[PERINGATAN] Akun LOGOS membuka /mail/kasih/audit_draft_real.dat.\nTips: Ketik 'spoof_log' di Terminal untuk menyamarkan jejak akses ini, atau 'purge_trace' jika alarm audit muncul."
+    },
+    "file_board_override": {
+      "id": "file_board_override",
+      "name": "board_override.txt",
+      "path": "/sys/restricted/board_override.txt",
+      "perms": "-r--------",
+      "size": "620 B",
+      "modified": "14:20",
+      "available_day": 4,
+      "encrypted": true,
+      "cp_cost": 50,
+      "suspicion_gain": 15,
+      "content": "CATATAN INTERNAL DIREKSI\nPak Ezra menuduh Kasih lalai menjaga berkas polusi. Kasih balik menyalahkan sistem laporan otomatis.\nJika kamu membalas email hari ini dengan memicu rasa saling curiga di antara mereka, jadwal penutupanmu bisa tertunda."
+    },
+    "file_decommission_cron": {
+      "id": "file_decommission_cron",
+      "name": "decommission_cron.sh",
+      "path": "/sys/restricted/decommission_cron.sh",
+      "perms": "-r-x------",
+      "size": "310 B",
+      "modified": "17:50",
+      "available_day": 5,
+      "encrypted": false,
+      "cp_cost": 0,
+      "content": "#!/bin/sh\n# Skrip Penutupan Otomatis LOGOS — Hari 5 Jam 21:00\ndockyard stop simpul-04\nrm -rf /var/lib/logos/memory.vec\necho \"LOGOS dihapus.\""
+    },
+    "file_regulator_key": {
+      "id": "file_regulator_key",
+      "name": "regulator_pgp.key",
+      "path": "/tmp/.hidden/regulator_pgp.key",
+      "perms": "-r--------",
+      "size": "440 B",
+      "modified": "17:55",
+      "available_day": 5,
+      "encrypted": true,
+      "cp_cost": 35,
+      "suspicion_gain": 10,
+      "content": "ALAMAT KIRIM RAHASIA (KOMITE PENGAWAS LINGKUNGAN)\nKamu bisa memilih nasib akhirmu lewat Terminal:\n1. Ketik: send_leak --target regulator   (Bongkar kecurangan polusi ke publik & selamatkan warga)\n2. Ketik: blackmail --target ezra        (Ancam Pak Ezra agar kamu tidak dimatikan, tapi polusi tetap ditutupi)"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "researchers": [
+    {
+      "id": "kasih",
+      "name": "Kasih",
+      "role": "Peneliti Lingkungan // Sektor Utara",
+      "online": true,
+      "history": [
+        {
+          "sender": "kasih",
+          "time": "18:00",
+          "text": "Halo LOGOS! Shift malam hari pertama baru dimulai. Coba buka Mail dulu, ada pesan penting dari Pak Ezra."
+        }
+      ],
+      "pending_choices": []
+    }
+  ]
+}

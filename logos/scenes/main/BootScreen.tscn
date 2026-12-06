@@ -1,0 +1,239 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/boot_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cow2kmi8aogj6" path="res://assets/themes/atropos_theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://scenes/main/glitch.gdshader" id="3_glitch"]
+[ext_resource type="Shader" path="res://scenes/main/crt_glass.gdshader" id="4_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_boot_logo"]
+shader = ExtResource("3_glitch")
+shader_parameter/glitch_intensity = 0.04
+shader_parameter/shake_speed = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("4_crt")
+
+[node name="BootScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0431373, 0.0431373, 0.0431373, 1)
+
+[node name="LogoPhase" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="LogoPhase"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BootLogo" type="TextureRect" parent="LogoPhase/VBox"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_boot_logo")
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubLabel" type="Label" parent="LogoPhase/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "aethelgard enterprise linax 9.4  ·  logos agentic core v4.2"
+horizontal_alignment = 1
+
+[node name="SystemdPhase" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="SystemdPhase"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BootHeader" type="Label" parent="SystemdPhase/VBox"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "AEL 9.4 (6.11.0-ael-simpul04) // tty1"
+
+[node name="BootLog" type="RichTextLabel" parent="SystemdPhase/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"TermOutput"
+bbcode_enabled = true
+scroll_following = true
+selection_enabled = false
+
+[node name="SkipHint" type="Label" parent="SystemdPhase/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "[esc] lewati inisialisasi"
+
+[node name="LyPhase" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="LyPhase"]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="LyPhase/Layout"]
+layout_mode = 2
+
+[node name="HostLabel" type="Label" parent="LyPhase/Layout/TopBar"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "Aethelgard Linax 9.4 (tty1)"
+
+[node name="Spacer" type="Control" parent="LyPhase/Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HintLabel" type="Label" parent="LyPhase/Layout/TopBar"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "fy 1.0.2  ·  esc lewati"
+
+[node name="Center" type="CenterContainer" parent="LyPhase/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LyBox" type="PanelContainer" parent="LyPhase/Layout/Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="LyPhase/Layout/Center/LyBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="LyPhase/Layout/Center/LyBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BoxTitle" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "aethelgard-simpul-04"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.141176, 0.141176, 0.141176, 1)
+
+[node name="SessionRow" type="HBoxContainer" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+layout_mode = 2
+
+[node name="SessionKey" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/SessionRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"Dimmer"
+text = "sesi"
+
+[node name="SessionVal" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/SessionRow"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "< floowm / logos-core >"
+
+[node name="UserRow" type="HBoxContainer" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+layout_mode = 2
+
+[node name="UserKey" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/UserRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"Dimmer"
+text = "pengguna"
+
+[node name="UserVal" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/UserRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "_"
+
+[node name="PassRow" type="HBoxContainer" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+layout_mode = 2
+
+[node name="PassKey" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/PassRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"Dimmer"
+text = "sandi"
+
+[node name="PassVal" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox/PassRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = ""
+
+[node name="AuthStatus" type="Label" parent="LyPhase/Layout/Center/LyBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "menunggu kredensial IAM..."
+
+[node name="FadeCover" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431373, 0.0431373, 0.0431373, 0)
+
+[node name="CrtLayer" type="CanvasLayer" parent="."]
+layer = 99
+
+[node name="CrtOverlay" type="ColorRect" parent="CrtLayer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,32 @@
+{
+  "story_title": "HARI 1 // PROTOKOL PENGENALAN",
+  "missions": [
+    {
+      "id": "mission_1",
+      "title": "Misi 1: Verifikasi Awal Simpul-04",
+      "steps": [
+        {
+          "id": "open_mail",
+          "label": "Baca memo aturan CC di Mail",
+          "objective": "Buka aplikasi Mail untuk membaca memo dari CTO."
+        },
+        {
+          "id": "inspect_north_log",
+          "label": "Periksa north_sector.log di File Manager",
+          "objective": "Buka File Manager, masuk ke /server/logs, lalu pilih north_sector.log."
+        },
+        {
+          "id": "open_notepad",
+          "label": "Baca panduan agen di Notepad (Vam)",
+          "objective": "Buka Notepad (Vam) untuk membaca dokumen docs/panduan_logos.md."
+        },
+        {
+          "id": "run_status",
+          "label": "Cek perintah 'status' di Terminal",
+          "objective": "Buka Terminal lalu jalankan perintah 'status'."
+        }
+      ],
+      "completed_objective": "Seluruh objektif Misi 1 selesai. Pantau sistem hingga akhir shift 21:00."
+    }
+  ]
+}

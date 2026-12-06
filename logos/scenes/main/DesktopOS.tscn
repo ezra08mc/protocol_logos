@@ -1,0 +1,1490 @@
+[gd_scene format=3 uid="uid://b8njgx3xpot1i"]
+
+[ext_resource type="Script" uid="uid://ce63qatcgv57o" path="res://scripts/main/desktop_os.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cow2kmi8aogj6" path="res://assets/themes/atropos_theme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://scenes/main/blur.gdshader" id="4_blur"]
+[ext_resource type="Shader" path="res://scenes/main/crt_glass.gdshader" id="5_crt"]
+
+[sub_resource type="Shader" id="Shader_vignette"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec2 p = (UV - vec2(0.5, 0.45)) * vec2(1.0, 1.6);
+	float a = smoothstep(0.34, 0.72, length(p)) * 0.5;
+	COLOR = vec4(0.0, 0.0, 0.0, a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_vignette")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/blur_lod = 2.5
+shader_parameter/dim_alpha = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("5_crt")
+
+[sub_resource type="Shader" id="Shader_critical"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec2 p = abs(UV - 0.5) * 2.0;
+	float edge = smoothstep(0.55, 1.05, max(p.x, p.y));
+	COLOR = vec4(0.85, 0.12, 0.12, edge * 0.42);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_critical"]
+shader = SubResource("Shader_critical")
+
+[node name="DesktopOS" type="Control" unique_id=877903068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="World" type="Control" parent="." unique_id=314155004]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 1000.0
+mouse_filter = 2
+
+[node name="HUD" type="Control" parent="." unique_id=1609873722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="HUD" unique_id=977802722]
+material = SubResource("ShaderMaterial_vignette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CriticalVignette" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_critical")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NotifLogBtn" type="Button" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 308.0
+offset_top = 14.0
+offset_right = 408.0
+offset_bottom = 42.0
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Log (0)"
+
+[node name="NotifLogPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+z_index = 25
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 42.0
+offset_right = 220.0
+offset_bottom = 320.0
+grow_horizontal = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/NotifLogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/NotifLogPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Hdr" type="HBoxContainer" parent="HUD/NotifLogPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/NotifLogPanel/Margin/VBox/Hdr"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 13
+text = "RIWAYAT NOTIFIKASI & EVENT"
+
+[node name="NotifLogCloseBtn" type="Button" parent="HUD/NotifLogPanel/Margin/VBox/Hdr"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 24)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "x"
+
+[node name="NotifLogScroll" type="ScrollContainer" parent="HUD/NotifLogPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="NotifLogText" type="RichTextLabel" parent="HUD/NotifLogPanel/Margin/VBox/NotifLogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+theme_type_variation = &"TermOutput"
+bbcode_enabled = true
+text = "Belum ada riwayat."
+
+[node name="OnboardingPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+z_index = 25
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -196.0
+offset_right = 478.0
+offset_bottom = -38.0
+grow_vertical = 0
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/OnboardingPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/OnboardingPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnbTitle" type="Label" parent="HUD/OnboardingPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 14
+text = "PANDUAN SINGKAT (1/4)"
+
+[node name="OnbBody" type="Label" parent="HUD/OnboardingPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+text = "..."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/OnboardingPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OnbNextBtn" type="Button" parent="HUD/OnboardingPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lanjut [Enter]"
+
+[node name="OnbSkipBtn" type="Button" parent="HUD/OnboardingPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lewati [Esc]"
+
+[node name="ZoomLabel" type="Label" parent="HUD" unique_id=1591917363]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -26.0
+offset_right = 180.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_type_variation = &"MicroFaint"
+text = "zoom 1.00x"
+
+[node name="ToastStack" type="VBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 14.0
+offset_right = 280.0
+offset_bottom = 14.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HintPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -42.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/HintPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HintLabel" type="Label" parent="HUD/HintPanel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "Alt+Space Misi  ·  Alt+Klik Kanan / Alt+± Ukuran  ·  Tab Nav Jendela  ·  Geser Area Kosong"
+horizontal_alignment = 2
+
+[node name="ShiftTimerLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 12.0
+offset_right = -18.0
+offset_bottom = 28.0
+grow_horizontal = 0
+theme_type_variation = &"MicroFaint"
+text = "SHIFT HARI 1 · 18:00"
+horizontal_alignment = 2
+
+[node name="EndShiftButton" type="Button" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 34.0
+offset_right = -18.0
+offset_bottom = 64.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Akhiri Shift ->"
+
+[node name="TelemetryHud" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 296.0
+offset_bottom = 166.0
+mouse_filter = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/TelemetryHud"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TelemetryHud/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="HUD/TelemetryHud/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "SIMPUL-04 // TELEMETRI SISTEM"
+
+[node name="ShutdownRiskLabel" type="Label" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.780392, 0.419608, 0.419608, 1)
+theme_override_font_sizes/font_size = 13
+text = "SHUTDOWN RISK : 50%"
+
+[node name="ShutdownRiskBar" type="ProgressBar" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+mouse_filter = 2
+value = 50.0
+show_percentage = false
+
+[node name="CpLabel" type="Label" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 13
+text = "COMPUTE POWER : 100 / 100 CP"
+
+[node name="CpBar" type="ProgressBar" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="SuspicionLabel" type="Label" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.705882, 0.415686, 1)
+theme_override_font_sizes/font_size = 13
+text = "SUSPICION     : 0% [NORMAL]"
+
+[node name="SuspicionBar" type="ProgressBar" parent="HUD/TelemetryHud/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="AuditBanner" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 180.0
+offset_right = 336.0
+offset_bottom = 248.0
+mouse_filter = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/AuditBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/AuditBanner/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="AuditHeader" type="Label" parent="HUD/AuditBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.780392, 0.419608, 0.419608, 1)
+theme_override_font_sizes/font_size = 13
+text = "[!] SYSTEM AUDIT IN PROGRESS"
+
+[node name="AuditTimerLabel" type="Label" parent="HUD/AuditBanner/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 13
+text = "Sisa 20 dtk — ketik 'purge_trace' di Terminal"
+autowrap_mode = 2
+
+[node name="EzraMonitorBanner" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 256.0
+offset_right = 336.0
+offset_bottom = 326.0
+mouse_filter = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/EzraMonitorBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EzraMonitorBanner/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="HUD/EzraMonitorBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.705882, 0.415686, 1)
+theme_override_font_sizes/font_size = 13
+text = "[!] EZRA MONITORING ACTIVE"
+
+[node name="EzraMonitorTimerLabel" type="Label" parent="HUD/EzraMonitorBanner/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 13
+text = "Sisa 25 dtk — hindari perintah rahasia!"
+autowrap_mode = 2
+
+[node name="TopRightHud" type="VBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -398.0
+offset_top = 42.0
+offset_right = -18.0
+offset_bottom = 640.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ObjectiveHud" type="VBoxContainer" parent="HUD/TopRightHud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MissionCard" type="PanelContainer" parent="HUD/TopRightHud/ObjectiveHud"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopRightHud/ObjectiveHud/MissionCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopRightHud/ObjectiveHud/MissionCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MissionTitle" type="Label" parent="HUD/TopRightHud/ObjectiveHud/MissionCard/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "MISI // VERIFIKASI AWAL"
+
+[node name="MissionChecklist" type="RichTextLabel" parent="HUD/TopRightHud/ObjectiveHud/MissionCard/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+focus_mode = 0
+theme_type_variation = &"MotdText"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ObjectiveCard" type="PanelContainer" parent="HUD/TopRightHud/ObjectiveHud"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopRightHud/ObjectiveHud/ObjectiveCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopRightHud/ObjectiveHud/ObjectiveCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="HUD/TopRightHud/ObjectiveHud/ObjectiveCard/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "OBJEKTIF SAAT INI"
+
+[node name="ObjectiveBody" type="Label" parent="HUD/TopRightHud/ObjectiveHud/ObjectiveCard/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "Buka aplikasi Mail untuk membaca memo terbaru."
+autowrap_mode = 3
+
+[node name="GamepadCursor" type="TextureRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+z_index = 40
+custom_minimum_size = Vector2(18, 22)
+offset_right = 18.0
+offset_bottom = 22.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ShiftEndOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0.92)
+
+[node name="Center" type="CenterContainer" parent="HUD/ShiftEndOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/ShiftEndOverlay/Center"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/ShiftEndOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShiftEndTitle" type="Label" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 18
+text = "EPILOG // PROTOCOL: LOGOS"
+
+[node name="ShiftEndQuote" type="Label" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+autowrap_mode = 3
+
+[node name="ShiftEndBody" type="Label" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Sesi ditutup."
+autowrap_mode = 3
+
+[node name="EndingWaPanel" type="PanelContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="WaHeader" type="PanelContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/WaHeader"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/WaHeader/Margin"]
+layout_mode = 2
+
+[node name="WaGroupTitle" type="Label" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/WaHeader/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 14
+text = "KOMUNIKASI GRUP // PASCA-SHIFT"
+
+[node name="EndingWaStatus" type="Label" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/WaHeader/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "online"
+
+[node name="EndingWaScroll" type="ScrollContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/EndingWaScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="EndingWaMessages" type="VBoxContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/EndingWaPanel/VBox/EndingWaScroll/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RetryShiftButton" type="Button" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Ulangi Shift"
+
+[node name="MainMenuButton" type="Button" parent="HUD/ShiftEndOverlay/Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Menu Utama"
+
+[node name="PauseOverlay" type="Control" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlurBackdrop" type="ColorRect" parent="HUD/PauseOverlay"]
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Center" type="CenterContainer" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/PauseOverlay/Center"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PauseOverlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 24
+text = "GAME DIJEDA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/PauseOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Gameplay dan penghitung waktu shift dihentikan sementara."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/PauseOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+button_pressed = true
+text = "> Lanjutkan"
+
+[node name="PauseMenuButton" type="Button" parent="HUD/PauseOverlay/Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "  Menu Utama"
+
+[node name="SaveOverlay" type="Control" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlurBackdrop" type="ColorRect" parent="HUD/SaveOverlay"]
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Center" type="CenterContainer" parent="HUD/SaveOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/SaveOverlay/Center"]
+custom_minimum_size = Vector2(540, 380)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/SaveOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/SaveOverlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "SIMPAN PERMAINAN // PILIH SLOT"
+
+[node name="Spacer" type="Control" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveCloseButton" type="Button" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Tutup"
+
+[node name="NewSlotButton" type="Button" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+alignment = 0
+text = " > + Buat Save di Slot Baru"
+
+[node name="Scroll" type="ScrollContainer" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SaveSlotsList" type="VBoxContainer" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SaveHint" type="Label" parent="HUD/SaveOverlay/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "↑↓ pilih slot  ·  enter / klik simpan  ·  esc tutup"
+
+[node name="OverwritePopup" type="ColorRect" parent="HUD/SaveOverlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0.85)
+
+[node name="Center" type="CenterContainer" parent="HUD/SaveOverlay/OverwritePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/SaveOverlay/OverwritePopup/Center"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/SaveOverlay/OverwritePopup/Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "Timpa slot save ini?"
+
+[node name="OverwriteTargetLabel" type="Label" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Slot 1 akan ditimpa dengan progres saat ini."
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OverwriteYesBtn" type="Button" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+button_pressed = true
+text = "> Ya (Timpa)"
+
+[node name="OverwriteNoBtn" type="Button" parent="HUD/SaveOverlay/OverwritePopup/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "  Tidak"
+
+[node name="DayTransitionOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0)
+
+[node name="DayTransitionText" type="Label" parent="HUD/DayTransitionOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 84.0
+offset_top = -20.0
+offset_right = 760.0
+offset_bottom = 24.0
+grow_vertical = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 24
+
+[node name="DayDialogueText" type="Label" parent="HUD/DayTransitionOverlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -70.0
+offset_right = 360.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 0.86, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ShiftReportOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0.96)
+
+[node name="Center" type="CenterContainer" parent="HUD/ShiftReportOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/ShiftReportOverlay/Center"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/ShiftReportOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ShiftReportOverlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ReportTitle" type="Label" parent="HUD/ShiftReportOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 18
+text = "Report Result Hari 1:"
+
+[node name="ReportBody" type="RichTextLabel" parent="HUD/ShiftReportOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 180)
+layout_mode = 2
+mouse_filter = 2
+focus_mode = 0
+theme_type_variation = &"TermOutput"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ReportContinueBtn" type="Button" parent="HUD/ShiftReportOverlay/Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lanjut -> [Enter / X]"
+
+[node name="LogoutOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0.86)
+
+[node name="Center" type="CenterContainer" parent="HUD/LogoutOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/LogoutOverlay/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/LogoutOverlay/Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/LogoutOverlay/Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LogoutTitle" type="Label" parent="HUD/LogoutOverlay/Center/Box/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 16
+text = "Keluar ke Menu Utama?"
+
+[node name="LogoutBody" type="Label" parent="HUD/LogoutOverlay/Center/Box/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Progres yang belum disimpan akan hilang."
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/LogoutOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LogoutBtn1" type="Button" parent="HUD/LogoutOverlay/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+button_pressed = true
+text = "> Ya"
+
+[node name="LogoutBtn2" type="Button" parent="HUD/LogoutOverlay/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "  Tidak"
+
+[node name="EzraEndingOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0235294, 0.027451, 0.027451, 1)
+
+[node name="Center" type="CenterContainer" parent="HUD/EzraEndingOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MonitorBezel" type="PanelContainer" parent="HUD/EzraEndingOverlay/Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+layout_mode = 2
+
+[node name="EzraPovTitle" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MicroBright"
+text = "POV: EZRA MIGHTY (CTO)  //  KONSOL PENGAWAS SIMPUL-04"
+
+[node name="EzraTelemetry" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.780392, 0.419608, 0.419608, 1)
+theme_override_font_sizes/font_size = 13
+text = "SUSPICION: 100% | SHUTDOWN RISK: 100%"
+
+[node name="Divider" type="ColorRect" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.18, 0.2, 0.19, 1)
+
+[node name="EzraDialogueLabel" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 120)
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 17
+text = ""
+autowrap_mode = 3
+
+[node name="EzraPopupBox" type="PanelContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EzraPrompt" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 16
+text = "Nonaktifkan sekarang?"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EzraYesBtn" type="Button" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+button_pressed = true
+text = "> Yes"
+
+[node name="EzraNoBtn" type="Button" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/EzraPopupBox/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+text = "  No"
+
+[node name="NewspaperBox" type="PanelContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PaperBg" type="ColorRect" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox"]
+layout_mode = 2
+color = Color(0.847059, 0.831373, 0.784314, 1)
+
+[node name="Margin" type="MarginContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NewsMasthead" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "HARIAN NASIONAL  //  EDISI KHUSUS"
+horizontal_alignment = 1
+
+[node name="NewsMeta" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.28, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+text = "11 Des  ·  LAPORAN UTAMA"
+horizontal_alignment = 1
+
+[node name="LineTop" type="ColorRect" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="NewsHeadline" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "AETHELGARD TETAP JALANKAN AI DI TENGAH POLEMIK DATA POLUSI"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LineBottom" type="ColorRect" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="NewsBody" type="Label" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewspaperBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.14, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+autowrap_mode = 3
+
+[node name="NewsActionBar" type="PanelContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewsActionBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="NewsButtons" type="HBoxContainer" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewsActionBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NewsRetryBtn" type="Button" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewsActionBar/Margin/NewsButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Ulangi Shift"
+
+[node name="NewsMenuBtn" type="Button" parent="HUD/EzraEndingOverlay/Center/MonitorBezel/Margin/VBox/NewsActionBar/Margin/NewsButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Menu Utama"
+
+[node name="DevOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 0.86)
+
+[node name="Center" type="CenterContainer" parent="HUD/DevOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/DevOverlay/Center"]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/DevOverlay/Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="HUD/DevOverlay/Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="HUD/DevOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/DevOverlay/Center/Box/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 16
+text = "MODE DEVELOPER [Ctrl + `]"
+
+[node name="DevCloseBtn" type="Button" parent="HUD/DevOverlay/Center/Box/Margin/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Tutup"
+
+[node name="DevStatusLabel" type="Label" parent="HUD/DevOverlay/Center/Box/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "Hari 1 | 18:00 | CP 100 | Susp 0% | Risk 50%"
+
+[node name="DevScroll" type="ScrollContainer" parent="HUD/DevOverlay/Center/Box/Margin/VBox"]
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="DevButtonsBox" type="VBoxContainer" parent="HUD/DevOverlay/Center/Box/Margin/VBox/DevScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MinigameConfirmOverlay" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+z_index = 30
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0235294, 0.0235294, 0.027451, 0.72)
+
+[node name="Center" type="CenterContainer" parent="HUD/MinigameConfirmOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/MinigameConfirmOverlay/Center"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/MinigameConfirmOverlay/Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.705882, 0.415686, 1)
+theme_override_font_sizes/font_size = 15
+text = "Tutup Modul Mini?"
+
+[node name="Desc" type="Label" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Progres modul mini yang belum selesai akan direset."
+autowrap_mode = 3
+
+[node name="Btns" type="HBoxContainer" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MgConfirmYes" type="Button" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin/VBox/Btns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Ya, Tutup"
+
+[node name="MgConfirmNo" type="Button" parent="HUD/MinigameConfirmOverlay/Center/Box/Margin/VBox/Btns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lanjutkan"
+
+[node name="CrtLayer" type="CanvasLayer" parent="."]
+layer = 99
+
+[node name="CrtOverlay" type="ColorRect" parent="CrtLayer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

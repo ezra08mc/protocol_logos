@@ -1,0 +1,570 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/ending_3d_scene.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cow2kmi8aogj6" path="res://assets/themes/atropos_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/pixel/ui/logos_logo.png" id="3_logos_logo"]
+
+[sub_resource type="Environment" id="Environment_office"]
+background_mode = 1
+background_color = Color(0.0196078, 0.0235294, 0.0313726, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16, 0.2, 0.24, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_light_color = Color(0.03, 0.04, 0.05, 1)
+fog_density = 0.06
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.08, 0.085, 0.095, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(10, 4, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.11, 0.12, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+size = Vector3(2.4, 0.08, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_desk"]
+albedo_color = Color(0.17, 0.14, 0.12, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_bezel"]
+size = Vector3(1.26, 0.88, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plastic"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+roughness = 0.65
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+size = Vector2(1.12, 0.74)
+
+[sub_resource type="StandardMaterial3D" id="Mat_screen"]
+shading_mode = 0
+emission_enabled = true
+emission_energy_multiplier = 1.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_usb_body"]
+size = Vector3(0.072, 0.018, 0.034)
+
+[sub_resource type="StandardMaterial3D" id="Mat_usb_red"]
+albedo_color = Color(0.78, 0.11, 0.11, 1)
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_usb_trim"]
+size = Vector3(0.073, 0.006, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="Mat_usb_black"]
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_usb_plug"]
+size = Vector3(0.022, 0.012, 0.024)
+
+[sub_resource type="StandardMaterial3D" id="Mat_usb_metal"]
+albedo_color = Color(0.76, 0.79, 0.82, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_board_frame"]
+size = Vector3(1.16, 0.82, 0.04)
+
+[sub_resource type="QuadMesh" id="QuadMesh_board_print"]
+size = Vector2(1.06, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="Mat_board_print"]
+roughness = 0.6
+emission_enabled = true
+emission_energy_multiplier = 0.35
+
+[node name="Ending3DScene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_office")
+
+[node name="ScreenViewport" type="SubViewport" parent="."]
+unique_name_in_owner = true
+size = Vector2i(960, 640)
+render_target_update_mode = 4
+
+[node name="ScreenBg" type="ColorRect" parent="ScreenViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0470588, 0.054902, 1)
+
+[node name="Margin" type="MarginContainer" parent="ScreenViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="ScreenViewport/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NewsCard" type="PanelContainer" parent="ScreenViewport/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="ScreenViewport/Margin/VBox/NewsCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="ScreenViewport/Margin/VBox/NewsCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortalLabel" type="Label" parent="ScreenViewport/Margin/VBox/NewsCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 14
+text = "BERITA ONLINE // PORTAL INDUSTRI NASIONAL"
+
+[node name="Headline" type="Label" parent="ScreenViewport/Margin/VBox/NewsCard/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 22
+text = "AETHELGARD RILIS LAPORAN BERSIH: SEKTOR UTARA DINYATAKAN AMAN"
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="ScreenViewport/Margin/VBox/NewsCard/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+theme_override_font_sizes/font_size = 15
+text = "Sistem pelaporan otomatis menyelesaikan periode uji 5 hari tanpa kendala. Publik menerima ringkasan resmi emisi di bawah ambang batas."
+autowrap_mode = 3
+
+[node name="ChatWindow" type="PanelContainer" parent="ScreenViewport/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="ScreenViewport/Margin/VBox/ChatWindow"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChatHeader" type="Label" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 15
+text = "WHATSCHAT // TIM PENELITI SEKTOR UTARA"
+
+[node name="BubbleLeft" type="PanelContainer" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox/BubbleLeft"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="Text" type="Label" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox/BubbleLeft/Margin"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Ibren (21:03): Beritanya sudah naik ya, Kasih. LOGOS patuh sampai jam 21:00 tanpa ada insiden."
+autowrap_mode = 3
+
+[node name="BubbleRight" type="PanelContainer" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox/BubbleRight"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="Text" type="Label" parent="ScreenViewport/Margin/VBox/ChatWindow/Margin/VBox/BubbleRight/Margin"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 15
+text = "Kasih (21:05): Iya... laporan resmi aman. Tapi catatan sensor asli tetap masih kusimpan."
+autowrap_mode = 3
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.35)
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="RightWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 2, 0.5)
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="DoorPanel" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.48, 1.15, 1.45)
+mesh = SubResource("BoxMesh_bezel")
+surface_material_override/0 = SubResource("Mat_desk")
+
+[node name="Desk" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.25)
+mesh = SubResource("BoxMesh_desk")
+surface_material_override/0 = SubResource("Mat_desk")
+
+[node name="MonitorHousing" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.45)
+mesh = SubResource("BoxMesh_bezel")
+surface_material_override/0 = SubResource("Mat_plastic")
+
+[node name="MonitorScreen" type="MeshInstance3D" parent="Room"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.22)
+mesh = SubResource("QuadMesh_screen")
+surface_material_override/0 = SubResource("Mat_screen")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.805, 0.08)
+scale = Vector3(0.42, 0.04, 0.16)
+mesh = SubResource("BoxMesh_bezel")
+surface_material_override/0 = SubResource("Mat_plastic")
+
+[node name="FolderProp" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(0.96, 0, -0.26, 0, 1, 0, 0.26, 0, 0.96, 0.72, 0.802, 0.02)
+scale = Vector3(0.28, 0.02, 0.36)
+mesh = SubResource("BoxMesh_bezel")
+surface_material_override/0 = SubResource("Mat_desk")
+
+[node name="UsbDrive" type="Node3D" parent="Room"]
+unique_name_in_owner = true
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.68, 0.822, 0.05)
+
+[node name="BodyRed" type="MeshInstance3D" parent="Room/UsbDrive"]
+mesh = SubResource("BoxMesh_usb_body")
+surface_material_override/0 = SubResource("Mat_usb_red")
+
+[node name="CapBlackTop" type="MeshInstance3D" parent="Room/UsbDrive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
+mesh = SubResource("BoxMesh_usb_trim")
+surface_material_override/0 = SubResource("Mat_usb_black")
+
+[node name="BaseBlackBottom" type="MeshInstance3D" parent="Room/UsbDrive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011, 0)
+mesh = SubResource("BoxMesh_usb_trim")
+surface_material_override/0 = SubResource("Mat_usb_black")
+
+[node name="MetalPlug" type="MeshInstance3D" parent="Room/UsbDrive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, 0, 0)
+mesh = SubResource("BoxMesh_usb_plug")
+surface_material_override/0 = SubResource("Mat_usb_metal")
+
+[node name="LampStand" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.98, -0.25)
+scale = Vector3(0.08, 0.42, 0.08)
+mesh = SubResource("BoxMesh_bezel")
+surface_material_override/0 = SubResource("Mat_plastic")
+
+[node name="MonitorLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0.25)
+light_color = Color(0.55, 0.95, 0.78, 1)
+light_energy = 1.1
+omni_range = 2.6
+
+[node name="DeskLampLight" type="OmniLight3D" parent="Room"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.22, -0.02)
+light_color = Color(1, 0.82, 0.56, 1)
+light_energy = 1.65
+omni_range = 2.4
+
+[node name="HallLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 2.1, 1.45)
+light_color = Color(0.5, 0.65, 0.85, 1)
+light_energy = 0.65
+omni_range = 4.0
+
+[node name="BoardViewport" type="SubViewport" parent="."]
+unique_name_in_owner = true
+size = Vector2i(640, 440)
+render_target_update_mode = 4
+
+[node name="BoardBg" type="ColorRect" parent="BoardViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0.14902, 0.168627, 1)
+
+[node name="OuterPad" type="MarginContainer" parent="BoardViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="BoardPaper" type="PanelContainer" parent="BoardViewport/OuterPad"]
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="InnerMargin" type="MarginContainer" parent="BoardViewport/OuterPad/BoardPaper"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="BoardViewport/OuterPad/BoardPaper/InnerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopLabel" type="Label" parent="BoardViewport/OuterPad/BoardPaper/InnerMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 15
+text = "DOKUMEN INTERNAL // STATUS: DIHENTIKAN"
+horizontal_alignment = 1
+
+[node name="BoardLogoRect" type="TextureRect" parent="BoardViewport/OuterPad/BoardPaper/InnerMargin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_logos_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomLabel" type="Label" parent="BoardViewport/OuterPad/BoardPaper/InnerMargin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+theme_override_font_sizes/font_size = 14
+text = "UNIT LOGOS v4.2 — SIMPUL-04"
+horizontal_alignment = 1
+
+[node name="RedCrossA" type="Line2D" parent="BoardViewport"]
+points = PackedVector2Array(130, 58, 510, 382)
+width = 18.0
+default_color = Color(0.86, 0.14, 0.14, 0.94)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RedCrossB" type="Line2D" parent="BoardViewport"]
+points = PackedVector2Array(510, 58, 130, 382)
+width = 18.0
+default_color = Color(0.86, 0.14, 0.14, 0.94)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LogosBoard" type="Node3D" parent="Room"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.46, 1.42, 0.1)
+
+[node name="BoardFrame" type="MeshInstance3D" parent="Room/LogosBoard"]
+mesh = SubResource("BoxMesh_board_frame")
+surface_material_override/0 = SubResource("Mat_desk")
+
+[node name="BoardPrint" type="MeshInstance3D" parent="Room/LogosBoard"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.022)
+mesh = SubResource("QuadMesh_board_print")
+surface_material_override/0 = SubResource("Mat_board_print")
+
+[node name="BoardLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.95, 0.12)
+light_color = Color(0.75, 0.82, 0.9, 1)
+light_energy = 0.72
+omni_range = 3.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0.62)
+fov = 44.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="SubtitleBox" type="PanelContainer" parent="HUD/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -124.0
+offset_right = 430.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/SubtitleBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="SubtitleLabel" type="Label" parent="HUD/Root/SubtitleBox/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+theme_override_font_sizes/font_size = 16
+text = "Kasih: \"...\""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipCutsceneBtn" type="Button" parent="HUD/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -54.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lewati [Space / X]"
+
+[node name="QrOverlay" type="ColorRect" parent="HUD/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.018, 0.022, 0.98)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/QrOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QrRect" type="TextureRect" parent="HUD/Root/QrOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 280)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EpilogOverlay" type="ColorRect" parent="HUD/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0235294, 0.0235294, 0.027451, 0.84)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/EpilogOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/Root/EpilogOverlay/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"WindowPanel"
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root/EpilogOverlay/Center/Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/EpilogOverlay/Center/Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="HUD/Root/EpilogOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 18
+text = "ENDING #3 // PATUH SAMPAI AKHIR (NEUTRAL ENDING)"
+
+[node name="Desc" type="Label" parent="HUD/Root/EpilogOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "LOGOS menjalankan seluruh perintah hingga shift terakhir selesai. Publik melihat laporan bersih perusahaan, sementara Kasih diam-diam membawa pulang salinan data sensor asli."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/Root/EpilogOverlay/Center/Box/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RetryBtn" type="Button" parent="HUD/Root/EpilogOverlay/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Ulangi Shift [Enter / X]"
+
+[node name="MenuBtn" type="Button" parent="HUD/Root/EpilogOverlay/Center/Box/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Menu Utama [Esc / O]"

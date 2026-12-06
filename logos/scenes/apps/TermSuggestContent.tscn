@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/apps/term_suggest_content.gd" id="1_script"]
+
+[node name="TermSuggestContent" type="Control"]
+custom_minimum_size = Vector2(480, 380)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MicroBright"
+text = "PILIHAN [TAB]"
+
+[node name="TabChipBtn" type="Button" parent="Background/Margin/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Tab ↻"
+
+[node name="RunChipBtn" type="Button" parent="Background/Margin/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Jalan ↵"
+
+[node name="SuggestHint" type="Label" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "↑↓←→ / Tab pilih · Enter jalan"
+autowrap_mode = 2
+
+[node name="Divider" type="ColorRect" parent="Background/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.141176, 0.141176, 0.141176, 1)
+
+[node name="SuggestScroll" type="ScrollContainer" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SuggestionBar" type="GridContainer" parent="Background/Margin/VBox/SuggestScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2

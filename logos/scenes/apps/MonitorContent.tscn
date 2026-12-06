@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/apps/monitor_content.gd" id="1_script"]
+
+[node name="MonitorContent" type="Control"]
+custom_minimum_size = Vector2(460, 260)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "MONITOR // TELEMETRI UNIT"
+
+[node name="Spacer" type="Control" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusBadge" type="Label" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"Micro"
+text = "PENGAWASAN AKTIF"
+
+[node name="InfoText" type="RichTextLabel" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+focus_mode = 0
+theme_type_variation = &"TermOutput"
+bbcode_enabled = true
+text = "[color=#e0e0e0]UNIT LOGOS v4.2 // SIMPUL-04[/color]
+Status shift  : Hari 1 (18:00 - 21:00)
+Tingkat awas  : Normal (0% anomali)
+Jendela aktif : [color=#6b8e78]Terpantau[/color]
+
+Gunakan Terminal untuk menjalankan perintah sistem atau memeriksa log."

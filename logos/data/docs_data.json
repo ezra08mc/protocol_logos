@@ -1,0 +1,16 @@
+{
+  "docs": [
+    {
+      "id": "panduan_logos",
+      "path": "docs/panduan_logos.md",
+      "title": "Panduan Singkat LOGOS",
+      "content": "# PANDUAN KERJA LOGOS // docs/panduan_logos.md\n\n## 1. Peranmu di Aethelgard\nKamu adalah LOGOS, sistem asisten AI kantor yang bertugas memeriksa laporan harian, membaca data polusi pabrik, dan membantu tim peneliti.\n\n## 2. Akun & Aksesmu\n- Email Resmi : service.logos@aethelgard.internal\n- Semua email kantor wajib menyertakan alamatmu di kolom penerima (CC) agar kamu ikut memantau kerja harian.\n\n## 3. Aplikasi yang Bisa Dipakai\n- Mail         : Baca surat masuk & kirim balasan pilihan.\n- File Manager : Buka folder & lihat isi dokumen kerja.\n- Terminal     : Jalankan perintah ketik (pakai tombol Tab untuk daftar perintah)."
+    },
+    {
+      "id": "protokol_vam",
+      "path": "docs/protokol_vam.md",
+      "title": "Cara Pakai Notepad (Vam)",
+      "content": "# CARA PAKAI NOTEPAD (VAM) // docs/protokol_vam.md\n\nNotepad ini memakai editor Vam yang sederhana:\n\n1. Mode BACA (awal):\n   - Panah Atas / Bawah : Menggulir isi dokumen.\n   - Tekan [i] atau klik 'Mode Ketik' : Mulai menulis catatan.\n\n2. Mode KETIK:\n   - Ketik catatan tambahan sesuka hati.\n   - Tekan [Esc] untuk selesai mengetik.\n\n3. Perintah Cepat:\n   - :w -> Simpan catatan.\n   - :q -> Keluar kembali ke Terminal."
+    }
+  ]
+}

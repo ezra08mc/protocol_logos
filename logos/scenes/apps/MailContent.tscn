@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/apps/mail_content.gd" id="1_script"]
+
+[node name="MailContent" type="Control"]
+custom_minimum_size = Vector2(780, 460)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "MAIL // KOTAK MASUK AETHELGARD"
+
+[node name="Spacer" type="Control" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Badge" type="Label" parent="Background/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "1 PESAN"
+
+[node name="Split" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MailList" type="VBoxContainer" parent="Background/Margin/VBox/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+theme_override_constants/separation = 6
+
+[node name="ReaderPanel" type="PanelContainer" parent="Background/Margin/VBox/Split"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.4
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/Split/ReaderPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SubjectLabel" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "Subjek"
+autowrap_mode = 3
+
+[node name="FromLabel" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Dim"
+text = "Dari:"
+autowrap_mode = 3
+
+[node name="ToLabel" type="RichTextLabel" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+focus_mode = 0
+theme_type_variation = &"MotdText"
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Divider" type="ColorRect" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="BodyScroll" type="ScrollContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BodyText" type="RichTextLabel" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/BodyScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+focus_mode = 0
+theme_type_variation = &"TermOutput"
+bbcode_enabled = false
+fit_content = true
+scroll_active = false
+
+[node name="AttachmentPanel" type="PanelContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/AttachmentPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/AttachmentPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AttachmentLabel" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/AttachmentPanel/Margin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Bright"
+text = "Lampiran: DECOMMISSION_PLAN.PDF (2.4 MB)"
+
+[node name="OpenAttachBtn" type="Button" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/AttachmentPanel/Margin/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Buka Lampiran [↵]"
+
+[node name="ReplyBox" type="PanelContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReplyTitle" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "TINDAK LANJUT / BALASAN"
+
+[node name="AttachComposeRow" type="HBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AttachPickerBtn" type="Button" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox/AttachComposeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 26)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Lampirkan Berkas"
+
+[node name="AttachSelectedLabel" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox/AttachComposeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MicroFaint"
+text = "Tanpa lampiran"
+
+[node name="AttachClearBtn" type="Button" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox/AttachComposeRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 26)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Hapus"
+
+[node name="AttachPickerPanel" type="ScrollContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="AttachPickerList" type="VBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox/AttachPickerPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ReplyButtons" type="VBoxContainer" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ReplyStatus" type="Label" parent="Background/Margin/VBox/Split/ReaderPanel/Margin/VBox/ReplyBox/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.419608, 0.556863, 0.470588, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2

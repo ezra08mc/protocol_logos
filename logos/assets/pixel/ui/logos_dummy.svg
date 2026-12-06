@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="none"/>
+  <rect x="44" y="44" width="424" height="424" rx="16" fill="#121212" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="64" y="64" width="384" height="384" rx="10" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="10 8"/>
+  <!-- Geometric Eye / Core Symbol -->
+  <polygon points="256,104 378,216 256,328 134,216" fill="none" stroke="#e0e0e0" stroke-width="8"/>
+  <polygon points="256,140 342,216 256,292 170,216" fill="none" stroke="#6b8e78" stroke-width="4"/>
+  <circle cx="256" cy="216" r="36" fill="#181818" stroke="#e0e0e0" stroke-width="6"/>
+  <rect x="244" y="204" width="24" height="24" fill="#6b8e78"/>
+  <!-- Corner Ticks -->
+  <path d="M96 124 L96 96 L124 96 M388 96 L416 96 L416 124 M96 388 L96 416 L124 416 M388 416 L416 416 L416 388" fill="none" stroke="#5a5a5a" stroke-width="4"/>
+  <!-- Geometric Vector Wordmark: L O G O S -->
+  <g fill="#e0e0e0">
+    <!-- L -->
+    <path d="M132 368 h8 v32 h22 v8 h-30 z"/>
+    <!-- O -->
+    <path d="M178 368 h32 v40 h-32 z M186 376 v24 h16 v-24 z" fill-rule="evenodd"/>
+    <!-- G -->
+    <path d="M226 368 h32 v8 h-24 v24 h16 v-8 h-8 v-8 h16 v24 h-32 z"/>
+    <!-- O -->
+    <path d="M274 368 h32 v40 h-32 z M282 376 v24 h16 v-24 z" fill-rule="evenodd"/>
+    <!-- S -->
+    <path d="M322 368 h32 v8 h-24 v8 h24 v24 h-32 v-8 h24 v-8 h-24 z"/>
+  </g>
+  <rect x="132" y="420" width="222" height="3" fill="#6b8e78" opacity="0.8"/>
+</svg>

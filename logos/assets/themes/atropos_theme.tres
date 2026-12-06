@@ -1,0 +1,156 @@
+[gd_resource type="Theme" format=3 uid="uid://cow2kmi8aogj6"]
+
+[ext_resource type="FontFile" uid="uid://cbmx0fwpu5ehm" path="res://assets/fonts/JetBrainsMonoNerdFontMono-Regular.ttf" id="1_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+bg_color = Color(0.0862745, 0.0862745, 0.0862745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.117647, 0.117647, 0.117647, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.0980392, 0.0980392, 0.0980392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.188235, 0.188235, 0.188235, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.0862745, 0.0862745, 0.0862745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.141176, 0.141176, 0.141176, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.105882, 0.105882, 0.105882, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.290196, 0.290196, 0.290196, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.133333, 0.133333, 0.133333, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.435294, 0.435294, 0.435294, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_input"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_term"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_widget"]
+bg_color = Color(0.0862745, 0.0862745, 0.0862745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.141176, 0.141176, 0.141176, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_window"]
+bg_color = Color(0.0745098, 0.0745098, 0.0745098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.141176, 0.141176, 0.141176, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 18
+shadow_offset = Vector2(0, 10)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 15
+Bright/base_type = &"Label"
+Bright/colors/font_color = Color(0.937255, 0.937255, 0.937255, 1)
+Dim/base_type = &"Label"
+Dim/colors/font_color = Color(0.541176, 0.541176, 0.541176, 1)
+Dimmer/base_type = &"Label"
+Dimmer/colors/font_color = Color(0.352941, 0.352941, 0.352941, 1)
+Dimmer/font_sizes/font_size = 13
+DockButton/base_type = &"Button"
+DockButton/colors/font_color = Color(0.352941, 0.352941, 0.352941, 1)
+DockButton/colors/font_disabled_color = Color(0.227451, 0.227451, 0.227451, 1)
+DockButton/colors/font_hover_color = Color(0.541176, 0.541176, 0.541176, 1)
+DockButton/colors/font_pressed_color = Color(0.937255, 0.937255, 0.937255, 1)
+DockButton/font_sizes/font_size = 16
+DockButton/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+DockButton/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+DockButton/styles/normal = SubResource("StyleBoxFlat_btn")
+DockButton/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+Micro/base_type = &"Label"
+Micro/colors/font_color = Color(0.352941, 0.352941, 0.352941, 1)
+Micro/font_sizes/font_size = 13
+MicroBright/base_type = &"Label"
+MicroBright/colors/font_color = Color(0.541176, 0.541176, 0.541176, 1)
+MicroBright/font_sizes/font_size = 13
+MicroFaint/base_type = &"Label"
+MicroFaint/colors/font_color = Color(0.298039, 0.298039, 0.298039, 1)
+MicroFaint/font_sizes/font_size = 12
+MotdText/base_type = &"RichTextLabel"
+MotdText/colors/default_color = Color(0.541176, 0.541176, 0.541176, 1)
+MotdText/constants/line_separation = 5
+MotdText/font_sizes/normal_font_size = 15
+StatBar/base_type = &"ProgressBar"
+StatBar/styles/background = SubResource("StyleBoxFlat_bar_bg")
+StatBar/styles/fill = SubResource("StyleBoxFlat_bar_fill")
+TermInput/base_type = &"LineEdit"
+TermInput/colors/caret_color = Color(0.541176, 0.541176, 0.541176, 1)
+TermInput/colors/font_color = Color(0.811765, 0.811765, 0.811765, 1)
+TermInput/colors/selection_color = Color(0.188235, 0.188235, 0.188235, 0.6)
+TermInput/styles/focus = SubResource("StyleBoxEmpty_input")
+TermInput/styles/normal = SubResource("StyleBoxEmpty_input")
+TermOutput/base_type = &"RichTextLabel"
+TermOutput/colors/default_color = Color(0.352941, 0.352941, 0.352941, 1)
+TermOutput/constants/line_separation = 5
+TermOutput/font_sizes/normal_font_size = 15
+TermPanel/base_type = &"PanelContainer"
+TermPanel/styles/panel = SubResource("StyleBoxFlat_term")
+Text/base_type = &"Label"
+Text/colors/font_color = Color(0.811765, 0.811765, 0.811765, 1)
+WidgetPanel/base_type = &"PanelContainer"
+WidgetPanel/styles/panel = SubResource("StyleBoxFlat_widget")
+WindowPanel/base_type = &"PanelContainer"
+WindowPanel/styles/panel = SubResource("StyleBoxFlat_window")

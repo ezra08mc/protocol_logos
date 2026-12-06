@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/apps/notepad_content.gd" id="1_script"]
+
+[node name="NotepadContent" type="Control"]
+custom_minimum_size = Vector2(540, 310)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DocTabs" type="HBoxContainer" parent="Background/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ModeButton" type="Button" parent="Background/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 30)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Mode Ketik [i]"
+
+[node name="SaveButton" type="Button" parent="Background/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Simpan [:w]"
+
+[node name="QuitButton" type="Button" parent="Background/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 30)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Tutup [:q]"
+
+[node name="Editor" type="CodeEdit" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+wrap_mode = 1
+gutters_draw_line_numbers = true
+editable = false
+
+[node name="StatusRow" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatusLabel" type="Label" parent="Background/Margin/VBox/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "-- NORMAL --  docs/panduan_logos.md"
+
+[node name="CmdInput" type="LineEdit" parent="Background/Margin/VBox/StatusRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TermInput"
+placeholder_text = ":w simpan | :q tutup"
+
+[node name="Spacer" type="Control" parent="Background/Margin/VBox/StatusRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HintLabel" type="Label" parent="Background/Margin/VBox/StatusRow"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "j/k gerak · i ketik · esc normal · : perintah"

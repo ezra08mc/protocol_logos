@@ -1,0 +1,205 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/apps/chat_content.gd" id="1_script"]
+
+[node name="ChatContent" type="Control"]
+custom_minimum_size = Vector2(640, 480)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Background/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "CHAT // LOGOS"
+
+[node name="Spacer" type="Control" parent="Background/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusBadge" type="Label" parent="Background/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "MENGERJAKAN..."
+
+[node name="RosterBar" type="HBoxContainer" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ThreadPanel" type="PanelContainer" parent="Background/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"WidgetPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/ThreadPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin/VBox/ThreadPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PeerHeader" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Bright"
+text = "Kasih"
+autowrap_mode = 2
+
+[node name="Divider" type="ColorRect" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.141176, 0.141176, 0.141176, 1)
+
+[node name="HistoryScroll" type="ScrollContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HistoryMessages" type="VBoxContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/HistoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TypingLabel" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.941176, 0.752941, 1)
+theme_override_font_sizes/font_size = 13
+text = "Berpikir..."
+
+[node name="TemplateBox" type="PanelContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TplTitle" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "LAMPIRKAN TEMPLATE MAIL IBREN"
+
+[node name="TplHint" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "Pilih penerima (wajib sertakan LOGOS):"
+autowrap_mode = 2
+
+[node name="TplEzraBtn" type="Button" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+alignment = 0
+text = "[ ] Ezra Mighty (CTO)"
+
+[node name="TplLogosBtn" type="Button" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+toggle_mode = true
+alignment = 0
+text = "[ ] LOGOS (service.logos@...)"
+
+[node name="TplSendBtn" type="Button" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"DockButton"
+text = "Kirim Template ke Ibren"
+
+[node name="TplFeedback" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/TemplateBox/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.705882, 0.415686, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 2
+
+[node name="ChatChoicesBox" type="PanelContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"TermPanel"
+
+[node name="Margin" type="MarginContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/ChatChoicesBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/ChatChoicesBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ChoicesTitle" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/ChatChoicesBox/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroBright"
+text = "PILIH RESPON"
+
+[node name="ChatChoicesList" type="VBoxContainer" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox/ChatChoicesBox/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FooterHint" type="Label" parent="Background/Margin/VBox/ThreadPanel/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MicroFaint"
+text = "tab kontak  ·  ↑↓ / scroll riwayat"
